@@ -851,6 +851,8 @@ body.app-mode .progress i{width:0!important}
 @media (max-width:700px){.gcycle,.gsteps,.bpmn-leg,.g-cols,.g-cols.g3,.g-cols.g4,.g-metrics,.heur-g,.g-risks,.fid,.ptech,.g-decide,.story{grid-template-columns:minmax(0,1fr)}}
 @container (max-width:640px){.sipoc{grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+.exsub{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#55607C;margin:4px 0 8px}
+.exsub~.exsub,.exscroll+.exsub{margin-top:16px}
 /* ---------- Salvar / abrir cópia ---------- */
 .dx-note{display:flex;gap:12px;align-items:flex-start;background:#EEF3FF;border:1px solid #CFDCFA;border-radius:12px;padding:12px 14px;margin:4px 0 14px;font:400 13.5px/1.5 var(--body);color:var(--ink)}
 .dx-note[hidden]{display:none}
@@ -1480,13 +1482,23 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 0 40px}
       <h3 class="g-h">Como mapear o processo atual (As-Is)</h3>
       <div class="gsteps">
         <div><i>1</i><b>Delimite</b>Defina onde começa (o gatilho), onde termina (o resultado), quem é o cliente e o que fica de fora. O SIPOC ajuda.</div>
-        <div><i>2</i><b>Ouça quem faz</b>Converse com quem executa, em conversas curtas ou em um workshop pequeno, e observe o trabalho real acontecendo.</div>
+        <div><i>2</i><b>Ouça quem faz</b>Converse com quem executa, em conversas curtas ou em um workshop pequeno, e faça um <span style="font-weight:600;color:var(--ink)">Gemba</span>: vá até onde o trabalho acontece e observe o processo real.</div>
         <div><i>3</i><b>Liste as atividades</b>Na ordem, sempre com verbo + objeto: “Conferir pedido”, “Aprovar reembolso”.</div>
         <div><i>4</i><b>Colete os dados</b>Para cada atividade: quem faz, em que sistema, tempo de trabalho, tempo de espera e problemas.</div>
         <div><i>5</i><b>Desenhe o fluxo</b>Use BPMN simples, com uma raia por papel. Comece pelo caminho mais comum e depois inclua as exceções.</div>
         <div><i>6</i><b>Valide</b>Mostre o desenho para quem executa antes de analisar. Se a pessoa disser “não é bem assim”, ajuste.</div>
       </div>
       <p class="g-tip"><b>Importante:</b> mapeie o processo como ele <b>é</b>, e não como o procedimento diz que deveria ser. A diferença entre os dois costuma ser onde mora o problema.</p>
+
+      <h3 class="g-h">Gemba: vá onde o trabalho acontece</h3>
+      <p><b>Gemba</b> é uma palavra japonesa que significa “o lugar real”. No Lean, fazer um Gemba (ou <i>Gemba Walk</i>) é sair da sala de reunião e ir até onde o trabalho acontece, como a loja, o SAC, o armazém ou a agência, para observar o processo de verdade e conversar com quem o executa. É lá que aparecem as esperas, os retrabalhos e os improvisos que não estão nos relatórios nem no procedimento.</p>
+      <p style="margin-top:10px"><b>Onde o Gemba entra no discovery:</b></p>
+      <div class="gsteps">
+        <div><i style="background:var(--c2)">2</i><b>Discovery · ver os bastidores</b>Junto com as entrevistas com clientes, acompanhe quem atende e opera. O que você vê alimenta a jornada As-Is e o mapa do processo atual.</div>
+        <div><i style="background:var(--c3)">3</i><b>Análise · confirmar as causas</b>Volte ao local para checar se as causas do Ishikawa e dos 5 Porquês acontecem mesmo. Esperas medidas e retrabalhos contados no local valem mais que opiniões em sala.</div>
+        <div><i style="background:var(--c7)">7</i><b>Sustentação · manter o ganho</b>Depois da implantação, faça Gembas periódicos para ver se o processo novo está sendo seguido e onde surgem novos improvisos.</div>
+      </div>
+      <p class="g-tip"><b>Regras de ouro:</b> vá para entender o processo, e não para fiscalizar pessoas (avise a equipe antes). Observe mais do que fala, peça “me mostra como você faz?” e anote fatos, como quanto tempo e quantas vezes, em vez de impressões. Use o frame <a href="#ex-gemba" data-ex="ex-gemba">Roteiro de Gemba</a>, no fim deste guia.</p>
 
       <h3 class="g-h">BPMN sem mistério</h3>
       <p class="g-p">BPMN é uma linguagem visual padrão para desenhar processos. Você não precisa conhecer todos os símbolos: estes resolvem a maior parte dos casos. Todos estão disponíveis em <a href="#meu-mural" class="g-app">Meu mural</a>, no botão de formas.</p>
@@ -1872,8 +1884,8 @@ const STEPS = [
   fwTitle:'Service Design + Design Thinking',
   fw:[['Service Design','Olha o serviço de ponta a ponta: a jornada do cliente e também o que acontece nos bastidores (processos, sistemas, pessoas).'],
       ['Design Thinking','Coloca as pessoas no centro. Começa pela empatia: ouvir, observar e entender o contexto real de quem usa o serviço.'],
-      ['Técnicas de pesquisa','Entrevistas · Observação · Análise de dados · Pesquisa com usuários · Benchmarking · Mapeamento de stakeholders']],
-  how:['Planeje a pesquisa: o que precisamos descobrir e com quem falar.','Combine o qualitativo (entrevistas, observação) com o quantitativo (dados, pesquisas).','Mapeie os stakeholders e faça benchmarking.','Sintetize os achados em personas, mapa de empatia, jornada As-Is e mapa de dores.'],
+      ['Técnicas de pesquisa','Entrevistas · Observação · Gemba (ir onde o trabalho acontece) · Análise de dados · Pesquisa com usuários · Benchmarking · Mapeamento de stakeholders']],
+  how:['Planeje a pesquisa: o que precisamos descobrir e com quem falar.','Combine o qualitativo (entrevistas, observação e Gemba nos bastidores) com o quantitativo (dados, pesquisas).','Mapeie os stakeholders e faça benchmarking.','Sintetize os achados em personas, mapa de empatia, jornada As-Is e mapa de dores.'],
   tools:['Técnicas de pesquisa qualitativa','Técnicas de pesquisa quantitativa'],
   outs:['Jornada As-Is','Mapa de stakeholders','Personas','Empathy Map (mapa de empatia)','Mapa de dores','Dados e evidências'],
   metrics:['Volume de reclamações','Taxa de abandono','NPS / CSAT / CES','Indicadores atuais','Dores mapeadas'],
@@ -1888,11 +1900,11 @@ const STEPS = [
   q:'Por que o problema acontece? Quais são as causas reais?',
   goal:'Identificamos <b>onde existem desperdícios</b> e descobrimos a <b>causa raiz</b> do problema. Assim tratamos a origem, e não só o sintoma.',
   fwTitle:'Ferramentas de análise',
-  fw:[['Lean','Mapeamento de fluxo, identificação de desperdícios (esperas, retrabalho, etapas que não geram valor) e gargalos.'],
+  fw:[['Lean','Gemba (ir ver o trabalho onde ele acontece), mapeamento de fluxo, identificação de desperdícios (esperas, retrabalho, etapas que não geram valor) e gargalos.'],
       ['Ishikawa (espinha de peixe)','Mapeia e organiza as possíveis causas em categorias. Para serviços, use: Pessoas, Processos, Sistemas, Políticas, Canais e Dados.'],
       ['5 Porquês','Pergunte “por quê?” repetidamente (cerca de 5 vezes) até chegar à causa raiz do problema.']],
-  how:['Desenhe o fluxo atual e marque esperas, retrabalhos e gargalos (aqui começamos a fechar o foco).','Para cada dor relevante, organize as causas possíveis no Ishikawa.','Aprofunde as causas mais prováveis com os 5 Porquês.','Valide a causa raiz com dados e com quem executa o processo, depois priorize.'],
-  tools:['Mapeamento de fluxo','Ishikawa','5 Porquês'],
+  how:['Faça um Gemba e desenhe o fluxo atual, marcando esperas, retrabalhos e gargalos (aqui começamos a fechar o foco).','Para cada dor relevante, organize as causas possíveis no Ishikawa.','Aprofunde as causas mais prováveis com os 5 Porquês.','Valide a causa raiz com dados e com quem executa o processo (de preferência no Gemba), depois priorize.'],
+  tools:['Gemba','Mapeamento de fluxo','Ishikawa','5 Porquês'],
   outs:['Desperdícios identificados','Causas potenciais mapeadas','Causa raiz validada','Prioridades de melhoria'],
   metrics:['Impacto dos desperdícios','Tempo perdido','Retrabalho','Custos operacionais'],
   ex:['<b>Por que o reembolso demora?</b> O financeiro só libera após conferência no estoque. → <b>Por quê?</b> O produto precisa chegar ao centro de distribuição. → <b>Por quê?</b> A coleta é feita em lote semanal. → <b>Por quê?</b> O contrato com a transportadora prevê isso. → <b>Por quê?</b> Foi negociado olhando só o custo.','<b>Causa raiz:</b> regra contratual + aprovação em sequência. <b>Desperdício:</b> o cliente liga 3 vezes para saber do status.'],
@@ -2262,7 +2274,7 @@ const EXMAP={'Golden Circle':'ex-golden','Jobs to be Done (JTBD)':'ex-jtbd','Nor
  'Service Design':'ex-blueprint','Service Blueprint':'ex-blueprint','Jornada To-Be':'ex-blueprint','PRD / spec':'ex-story','User stories e critérios de aceite':'ex-story',
  '5W2H':'ex-5w2h','Backlog e sprints':'ex-release','Plano de release':'ex-release','Stakeholder update':'ex-release',
  'DMAIC (Six Sigma)':'ex-dmaic','Plano de controle':'ex-controle','Painel de indicadores':'ex-controle','KPIs':'ex-controle','NPS / CSAT / CES':'ex-controle',
- 'SIPOC':'ex-sipoc','BPMN':'ex-bpmn','Tabela de atividades':'ex-ativ','As-Is → To-Be':'ex-detobe','POP (procedimento operacional padrão)':'ex-pop','Ficha do processo':'ex-ficha',
+ 'SIPOC':'ex-sipoc','Gemba (Gemba Walk)':'ex-gemba','BPMN':'ex-bpmn','Tabela de atividades':'ex-ativ','As-Is → To-Be':'ex-detobe','POP (procedimento operacional padrão)':'ex-pop','Ficha do processo':'ex-ficha',
  'Ficha do protótipo':'ex-fichaproto','Storyboard':'ex-storyboard','Grade de captura':'ex-captura','Registro de aprendizados':'ex-registro','Desktop walkthrough':'ex-storyboard','Simulação em sala':'ex-detobe'};
 function openExample(id){const d=document.getElementById(id);if(!d)return;if(typeof showManual==='function'&&document.body.classList.contains('app-mode'))showManual();if(document.body.classList.contains('quick')){document.getElementById('quickToggle').click();}d.open=true;try{history.pushState(null,'','#'+id)}catch(e){}d.scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true});}
 
@@ -2305,6 +2317,7 @@ const TOOLS = [
  ['DMAIC (Six Sigma)','Metodologia',[3,6,7],'Definir, Medir, Analisar, Melhorar e Controlar, sempre com dados.','Para reduzir variação e sustentar resultados.'],
  ['Entrevistas','Pesquisa',[2],'Conversas individuais para entender experiências, motivações e dores.','Para descobrir o “porquê” por trás dos comportamentos.'],
  ['Observação','Pesquisa',[2],'Acompanhar o cliente ou o atendimento acontecendo de verdade.','Quando o que as pessoas dizem pode ser diferente do que fazem.'],
+ ['Gemba (Gemba Walk)','Pesquisa',[2,3,7],'Ir até onde o trabalho acontece e observar o processo real, conversando com quem executa.','Para enxergar esperas, retrabalhos e improvisos que não aparecem nos dados nem no procedimento.'],
  ['Análise de dados','Pesquisa',[2],'Uso de dados existentes: reclamações, acessos, tempos, vendas.','Para dimensionar problemas e confirmar hipóteses.'],
  ['Pesquisa com usuários','Pesquisa',[2],'Questionários e pesquisas para ouvir muitos clientes de uma vez.','Para validar em escala o que surgiu nas entrevistas.'],
  ['Benchmarking','Pesquisa',[2],'Ver como outras empresas, de dentro ou de fora do setor, resolvem algo parecido.','Para buscar referências e inspiração.'],
@@ -2361,6 +2374,7 @@ const GLOSS = [
  ['Workshop','Encontro para alinhar ou decidir. Pode ser uma sessão com várias pessoas ou uma reunião curta com uma ou duas; se as agendas não fecharem, faça conversas fatiadas e consolide.'],
  ['Product Manager (PM)','Responsável por decidir o que o produto deve fazer e em que ordem, para gerar resultado ao cliente e ao negócio.'],
  ['Output / Outcome','Output é o que entregamos (uma funcionalidade). Outcome é o resultado que ela gera (uma mudança de comportamento ou indicador).'],
+ ['Gemba','Palavra japonesa para “o lugar real”. No Lean, é ir até onde o trabalho acontece para observar o processo de verdade e conversar com quem o executa.'],
  ['North Star Metric','A métrica principal que representa o valor entregue ao cliente.'],
  ['OKR','Objectives and Key Results: objetivos com resultados-chave mensuráveis.'],
  ['PRD','Product Requirements Document: documento que descreve o problema, os objetivos e os requisitos de uma solução.'],
@@ -2549,6 +2563,20 @@ const EXG={
      <div><div class="L"><i>C</i><b>Clientes</b></div>${S('Quem recebe as saídas (interno ou externo).','Cliente final, financeiro (conciliação), estoque')}</div></div>
      <div class="sipoc-ft"><div><b>Começa quando</b>${S('O gatilho do processo.','O cliente pede a troca no site ou no app.')}</div><div><b>Termina quando</b>${S('O resultado que encerra o processo.','O cliente recebe o produto novo ou o dinheiro de volta.')}</div></div>`
    +TIP('preencha de dentro para fora: primeiro o P (etapas), depois saídas e clientes, por último entradas e fornecedores.')],
+  ['ex-gemba','Roteiro de Gemba',`<p class="exsub">Antes de ir</p>`+T_(['Campo','O que colocar / exemplo'],[
+     ['Objetivo',['O que você quer entender no local.','Entender por que a conferência do produto devolvido leva 2 dias.']],
+     ['Onde e quando',['O lugar e o momento mais representativo.','Armazém de devoluções, segunda-feira de manhã (o dia de maior volume).']],
+     ['Quem vai',['Poucas pessoas, de áreas diferentes, e um anfitrião do local.','1 pessoa de CX, 1 de processos e a supervisora do armazém como anfitriã.']],
+     ['Combinado com a equipe',['Como a visita foi explicada a quem trabalha ali.','“Viemos entender o processo, não avaliar ninguém.” Aviso feito na sexta.']]])
+   +`<p class="exsub">Durante o Gemba</p>`+T_(['Foco','O que observar','Pergunta para quem faz','O que vimos'],[
+     ['Fluxo','Por onde o trabalho passa e onde ele para.','“Me mostra como você faz, do começo ao fim?”',['Fatos: o quê, quantas vezes, quanto tempo.','As caixas ficam no chão até alguém ter tempo de abrir. 140 caixas paradas às 9h.']],
+     ['Esperas','Filas, pilhas, telas carregando, aprovações pendentes.','“O que você está esperando agora?”',['','A conferência espera o lote completo da transportadora, que chega às segundas.']],
+     ['Retrabalho','O que é feito de novo, conferido duas vezes ou corrigido.','“O que costuma voltar para você?”',['','O mesmo produto é conferido na doca e de novo na bancada.']],
+     ['Improvisos','Planilhas paralelas, post-its, atalhos, “jeitinhos”.','“O que você faz que não está no procedimento?”',['','Planilha própria para saber qual caixa é de troca e qual é de venda.']],
+     ['Sistemas e materiais','Telas, etiquetas, ferramentas que ajudam ou atrapalham.','“O que mais atrasa o seu dia?”',['','A etiqueta da devolução não tem o número do pedido: digitação manual no ERP.']],
+     ['Interrupções','O que tira a pessoa da atividade.','“Quem mais te procura durante o dia?”',['','O SAC liga cerca de 15 vezes por manhã perguntando o status de trocas.']]])
+   +`<p class="extip" style="background:#EEF3FC;border-color:#C9D9F5">${S('<b>Depois do Gemba:</b> leve o que viu para a tabela de atividades, o mapa do processo e o Ishikawa. Devolva o resumo para quem recebeu a visita.','<b>Depois do Gemba:</b> as esperas entraram na tabela de atividades, a etiqueta sem número de pedido virou causa no Ishikawa, e a supervisora recebeu o resumo no mesmo dia.')}</p>`
+   +TIP('vá mais de uma vez e em horários diferentes. O primeiro dia costuma mostrar o processo “arrumado para a visita”.')],
   ['ex-bpmn','Fluxo do processo em BPMN',`<div class="bpwrap">${BPMN_SVG}</div>`
    +TIP('no modo “O que colocar”, cada símbolo mostra o que ele representa. Para desenhar o seu, use as formas BPMN do <a href="#meu-mural">Meu mural</a> ou o frame “Processo em BPMN”.')],
   ['ex-ativ','Tabela de atividades (As-Is)',T_(['Atividade','Quem','Sistema','Trabalho','Espera','Valor','Problema'],[
@@ -2784,7 +2812,8 @@ const T = {
     ['c','all','Desenhar a Jornada As-Is com o mapa de dores','Marque os momentos de maior dor.','asis'],
     ['f','all','Criar personas e mapa de empatia','Sintetize quem são e o que sentem os clientes.',''],
     ['c','prod','Listar hipóteses e levantar a linha de base das métricas','Funil, uso e retenção atuais.','']],
- 3:[['c','serv','Mapear o fluxo atual e marcar desperdícios e gargalos','Esperas, retrabalho e etapas sem valor (Lean).',''],
+ 3:[['c','serv','Fazer um Gemba: ir até onde o trabalho acontece','Observe o processo real e converse com quem executa. Anote fatos, não impressões.',''],
+    ['c','serv','Mapear o fluxo atual e marcar desperdícios e gargalos','Esperas, retrabalho e etapas sem valor (Lean).',''],
     ['c','all','Organizar as causas possíveis no Ishikawa','Pessoas, Processos, Sistemas, Políticas, Canais e Dados.','root'],
     ['c','all','Aplicar os 5 Porquês nas causas mais prováveis','Pergunte até chegar à origem.','root'],
     ['c','all','Validar a causa raiz com dados e com quem executa','Evite tratar sintomas.','root'],
@@ -3403,6 +3432,14 @@ const TPL={
    b.sec(1060,414,'SIPOC',2,'ex-sipoc');
    [['S · Fornecedores','Quem fornece o que o processo precisa.'],['I · Entradas','O que entra: pedidos, documentos, dados.'],['P · Processo','De 4 a 7 grandes etapas, com verbo + objeto.'],['O · Saídas','O que o processo entrega.'],['C · Clientes','Quem recebe as saídas.']].forEach(([l,p],i)=>b.card(24+i*204,64,190,240,l,p,{lc:'#2E8540',fill:i===2?'#E6F3E8':'#FFFFFF',stroke:i===2?'#9FD0A8':'#D6DCEA'}));
    b.card(24,320,500,70,'Começa quando','O gatilho do processo.',{lc:'#55607C'}); b.card(536,320,500,70,'Termina quando','O resultado que encerra o processo.',{lc:'#55607C'});}},
+ gemba:{n:'Roteiro de Gemba',s:3,ex:'ex-gemba',g:'proc',build:b=>{
+   b.sec(1042,806,'Roteiro de Gemba',3,'ex-gemba');
+   b.txt(24,52,300,24,'Antes de ir',{fs:14,fc:'#55607C',b:1,up:0});
+   tableIn(b,24,80,[['',190],['',804]],4,{noHead:true,rh:44,labels:['Objetivo','Onde e quando','Quem vai','Combinado com a equipe'],ph:(r,ci)=>ci===1?['O que você quer entender no local.','O lugar e o momento mais representativo.','Poucas pessoas, de áreas diferentes, e um anfitrião do local.','Como a visita foi explicada a quem trabalha ali.'][r]:''});
+   b.txt(24,276,300,24,'Durante o Gemba',{fs:14,fc:'#55607C',b:1,up:0});
+   const OBS=[['Fluxo','Por onde o trabalho passa e onde ele para.','“Me mostra como você faz?”'],['Esperas','Filas, pilhas, aprovações pendentes.','“O que você está esperando agora?”'],['Retrabalho','O que é feito de novo ou conferido duas vezes.','“O que costuma voltar para você?”'],['Improvisos','Planilhas paralelas, post-its, atalhos.','“O que você faz que não está no procedimento?”'],['Sistemas e materiais','O que ajuda ou atrapalha.','“O que mais atrasa o seu dia?”'],['Interrupções','O que tira a pessoa da atividade.','“Quem mais te procura durante o dia?”']];
+   tableIn(b,24,304,[['Foco',150],['O que observar',250],['Pergunta para quem faz',260],['O que vimos',334]],6,{rh:56,labels:OBS.map(o=>o[0]),ph:(r,ci)=>ci===1?OBS[r][1]:ci===2?OBS[r][2]:ci===3?'Fatos: o quê, quantas vezes, quanto tempo.':''});
+   b.card(24,698,994,84,'Depois do Gemba','Leve o que viu para a tabela de atividades, o mapa do processo e o Ishikawa. Devolva o resumo para quem recebeu a visita.',{lc:'#2E8540',fill:'#E6F3E8',stroke:'#9FD0A8'});}},
  ativ:TT('Tabela de atividades (As-Is)',3,'ex-ativ',[['Atividade',220,'Verbo + objeto, na ordem'],['Quem',110,'O papel'],['Sistema',110,'Onde é feito'],['Trabalho',90,'Tempo fazendo'],['Espera',90,'Tempo parado'],['Valor',130,'Agrega, necessária ou não agrega'],['Problema',220,'O que atrapalha']],6,{rh:52}),
  detobe:TT('Do As-Is ao To-Be',5,'ex-detobe',[['Hoje (As-Is)',240,'Como funciona hoje'],['Proposta (To-Be)',240,'Como vai funcionar'],['Ganho esperado',180,'Benefício (estimativa)'],['O que precisa',200,'Sistema, regra, pessoas']],4),
  pop:LBL('POP: procedimento operacional padrão',7,'ex-pop',['Título','Objetivo','Quando se aplica','Responsáveis','Passo a passo','Exceções','Registros','Versão'],['A atividade, com verbo + objeto.','Por que este procedimento existe.','Em que situações vale.','Quem faz e quem apoia.','Passos numerados: quem, o quê e como.','O que fazer quando foge do padrão.','Onde fica a evidência.','Data, autor e o que mudou.']),
@@ -3418,7 +3455,7 @@ const TPL={
  decisao:LBL('Decisão depois do teste',5,'ex-decisao',['Critério de sucesso','Resultado','Decisão','Por quê','O que muda','Próxima rodada'],['O que foi combinado antes do teste.','O que aconteceu, com números.','Perseverar, ajustar e testar de novo, pivotar ou abandonar.','A evidência que sustenta a decisão.','Lista priorizada de mudanças.','Nova técnica, fidelidade e prazo.']),
  controle:TT('Plano de controle e KPIs',7,'ex-controle',[['Indicador',200,'O que medir'],['Linha de base',120,'Valor antes'],['Meta',110,'Valor esperado'],['Frequência',120,'Diária, semanal…'],['Dono',130,'Um nome'],['Se sair da meta',220,'A ação combinada']],4)
 };
-const TPL_ORDER=['golden','jtbd','northstar','entrevista','stake','persona','asis','hip','sipoc','fluxo','ishikawa','porques','bc','bpmn','ativ','hmw','matriz','rice','ost','ideacao','teste','blueprint','prd','detobe','fichaproto','storyboard','captura','registro','decisao','w5h2','release','dmaic','controle','pop','ficha'];
+const TPL_ORDER=['golden','jtbd','northstar','entrevista','stake','persona','asis','hip','sipoc','gemba','fluxo','ishikawa','porques','bc','bpmn','ativ','hmw','matriz','rice','ost','ideacao','teste','blueprint','prd','detobe','fichaproto','storyboard','captura','registro','decisao','w5h2','release','dmaic','controle','pop','ficha'];
 ['sipoc','ativ','detobe','pop','ficha'].forEach(k=>TPL[k].g='proc'); ['fichaproto','registro','decisao'].forEach(k=>TPL[k].g='proto');
 function instantiate(key,ox,oy){
   const b=Bld(); TPL[key].build(b);
@@ -4431,8 +4468,8 @@ window.hideMural=function(){ if(editing) endEdit(); if(wrapEl.classList.contains
 window.addEventListener('storage',e=>{ if(e.key===MKEY&&document.body.classList.contains('mural-mode')&&!editing&&!drag){ try{st=JSON.parse(e.newValue)||st;}catch(_){} sel=new Set(); render(); applyView(); } });
 
 /* ---------------- Trilha → mural ---------------- */
-const STEP_FRAMES={1:[['golden','c'],['jtbd','c'],['northstar','c','prod']],2:[['stake','f'],['entrevista','c'],['persona','c'],['asis','c'],['hip','f']],3:[['sipoc','f'],['fluxo','c'],['bpmn','f'],['ishikawa','c'],['porques','c'],['bc','f']],4:[['hmw','c'],['matriz','c'],['rice','f','prod'],['ost','c','prod']],5:[['ideacao','c'],['fichaproto','f'],['storyboard','f'],['teste','c'],['blueprint','c','serv'],['detobe','f'],['prd','c','prod']],6:[['w5h2','c'],['release','c','prod'],['pop','f']],7:[['dmaic','c'],['controle','c'],['ficha','f'],['decisao','f']]};
-const KWF=[['golden','golden'],['jtbd|jobs','jtbd'],['north star|okr','northstar'],['stakeholder','stake'],['pesquisa|entrevist','entrevista'],['persona|empatia','persona'],['as-is','asis'],['to-be','detobe'],['hipotese','hip'],['fluxo','fluxo'],['ishikawa','ishikawa'],['porques|causa raiz','porques'],['matriz|esforco','matriz'],['business case|dimensionar','bc'],['como poderiamos','hmw'],['rice|roadmap','rice'],['workshop de ideacao','matriz'],['gerar ideias|ideacao|co-criacao','ideacao'],['prototip','fichaproto'],['testar|teste','teste'],['blueprint','blueprint'],['prd|spec|user stor','prd'],['5w2h|cronograma','w5h2'],['backlog|release|comunicar','release'],['kpi|painel|indicador|plano de controle|padroniz','controle'],['revis','dmaic'],['decidir','decisao']];
+const STEP_FRAMES={1:[['golden','c'],['jtbd','c'],['northstar','c','prod']],2:[['stake','f'],['entrevista','c'],['persona','c'],['asis','c'],['hip','f']],3:[['gemba','c','serv'],['sipoc','f'],['fluxo','c'],['bpmn','f'],['ishikawa','c'],['porques','c'],['bc','f']],4:[['hmw','c'],['matriz','c'],['rice','f','prod'],['ost','c','prod']],5:[['ideacao','c'],['fichaproto','f'],['storyboard','f'],['teste','c'],['blueprint','c','serv'],['detobe','f'],['prd','c','prod']],6:[['w5h2','c'],['release','c','prod'],['pop','f']],7:[['dmaic','c'],['controle','c'],['ficha','f'],['decisao','f']]};
+const KWF=[['golden','golden'],['jtbd|jobs','jtbd'],['north star|okr','northstar'],['stakeholder','stake'],['pesquisa|entrevist','entrevista'],['persona|empatia','persona'],['as-is','asis'],['to-be','detobe'],['hipotese','hip'],['gemba','gemba'],['fluxo','fluxo'],['ishikawa','ishikawa'],['porques|causa raiz','porques'],['matriz|esforco','matriz'],['business case|dimensionar','bc'],['como poderiamos','hmw'],['rice|roadmap','rice'],['workshop de ideacao','matriz'],['gerar ideias|ideacao|co-criacao','ideacao'],['prototip','fichaproto'],['testar|teste','teste'],['blueprint','blueprint'],['prd|spec|user stor','prd'],['5w2h|cronograma','w5h2'],['backlog|release|comunicar','release'],['kpi|painel|indicador|plano de controle|padroniz','controle'],['revis','dmaic'],['decidir','decisao']];
 const nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function frameForTask(title){ const t=nrm(title); const m=KWF.find(([re])=>new RegExp(re).test(t)); return m&&TPL[m[1]]?m[1]:null; }
 function readTrail(){ try{ return JSON.parse(localStorage.getItem('manual-discovery-trilha-v1')||'null'); }catch(e){ return null; } }
