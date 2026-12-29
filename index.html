@@ -4634,7 +4634,7 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 const fmt=iso=>{try{const d=new Date(iso);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}catch(e){return ''}};
 const say=m=>{ if(typeof toast==='function') toast(m); else alert(m); };
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function hasWork(){ let t=null,m=null; try{t=JSON.parse(ls.get(KEYS[0])||'null')}catch(e){} try{m=JSON.parse(ls.get(KEYS[1])||'null')}catch(e){}
+function hasWork(){ let t=null,m=null; try{t=JSON.parse(ls.get(KEYS[0])||'null')}catch(e){} try{m=(window.__mural&&window.__mural.st)||JSON.parse(ls.get(KEYS[1])||'null')}catch(e){}
   return {trail:!!(t&&t.cards&&t.cards.length), mural:!!(m&&m.items&&m.items.length), t, m}; }
 function summary(t,m){ const a=[]; if(t&&t.cards&&t.cards.length) a.push('a trilha “'+esc(t.name||'Minha trilha')+'” ('+t.cards.length+' tarefas)'); if(m&&m.items&&m.items.length) a.push('o mural ('+m.items.length+' itens)'); return a; }
 
@@ -4708,6 +4708,7 @@ document.addEventListener('pointerup',()=>setTimeout(refresh,400));
 refresh(true);
 if(ls.get('discoveryx-copy-opened')){ ls.del('discoveryx-copy-opened'); setTimeout(()=>say('Cópia aberta. Você pode continuar de onde parou.'),600); }
 window.__dxCopy={save:saveCopy,open:openCopy,refresh};
+if(typeof window.showMural==='function'){ const _sm=window.showMural; window.showMural=function(){ const r=_sm.apply(this,arguments); setTimeout(()=>refresh(true),250); return r; }; }
 })();
 </script>
 </body>
